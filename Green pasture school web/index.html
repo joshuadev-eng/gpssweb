@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Pasture School System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background: #f9f9f9;
+    color: #333;
+    max-width: 100vw;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    touch-action: pan-x pan-y;
+  }
+
+  /* Header */
+  header {
+    background: #014421;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+    min-width: 720px;
+    overflow-x: auto;
+    box-sizing: border-box;
+  }
+
+  header img {
+    height: 50px;
+    margin-right: 10px;
+  }
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    flex-direction: row !important;
+    gap: 8px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 5px;
+    min-width: 720px;
+    overflow-x: auto;
+    box-sizing: border-box;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 5px 10px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #FFD700;
+  }
+
+  /* Hero Section */
+  .hero {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    background: 
+      linear-gradient(rgba(1, 68, 33, 0.6), rgba(0, 0, 0, 0.6)),
+      url('https://i.postimg.cc/RV1LC0Kw/IMG-20250820-132129-639.jpg') center/cover no-repeat;
+    color: white;
+    overflow-x: auto;
+    overflow-y: hidden;
+    min-width: 720px;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hero h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 5px #000;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease forwards;
+  }
+
+  .typing {
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 1.3rem;
+    margin-top: 10px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px #000;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+  }
+
+  /* Sections */
+  .section {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .section img {
+    width: 520px;
+    max-width: 95vw;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 15px;
+    transition: transform 0.3s cubic-bezier(.25,.8,.25,1);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section img:hover {
+    /* Remove zoom/shake on hover for mobile friendliness */
+    transform: none;
+  }
+
+  .section-content {
+    flex: 1;
+    min-width: 250px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .section-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    text-shadow: 1px 1px 2px #ccc;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    background: #014421;
+    color: white;
+    padding: 18px 10px 15px 10px;
+    margin-top: 30px;
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    html, body, header, nav, .hero {
+      min-width: 0;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    .hero { height: 50vh; }
+    .hero h1 { font-size: 2rem; }
+    .typing { font-size: 1.1rem; }
+    .section { flex-direction: column; align-items: center; padding: 40px 15px; }
+    .section img { width: 90vw; max-width: 500px; margin-bottom: 20px; }
+  }
+
+  @media (max-width: 480px) {
+    /* Small screens: keep logo + text on one line; place nav below and show its links
+       horizontally, left-aligned (so desktop layout is unchanged). */
+    header { 
+      flex-direction: column; /* stack logo row above the nav */
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 10px 16px;
+    }
+    /* logo row: image and heading adapt to small screens */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 10px;
+      flex: 0 0 auto;
+      min-width: 0; /* allow children to shrink inside flex */
+    }
+    .logo-container h2 {
+      margin: 0;
+      /* allow the text to wrap and resize instead of being hidden */
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+      line-height: 1.05;
+      flex: 1 1 auto;
+      min-width: 0; /* important for flex children to shrink properly */
+      word-break: break-word;
+    }
+    /* nav moves below the logo row and adapts to small screens:
+       - wrap to multiple rows on narrow widths
+       - on very narrow screens, stack links vertically for large touch targets */
+    nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap; /* allow links to flow to new rows */
+      align-items: center;
+      justify-content: flex-start; /* left aligned */
+      gap: 8px 10px; /* row and column gaps */
+      width: 100%;
+      margin-top: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav a {
+      display: inline-block;
+      padding: 8px 10px;
+      margin: 0;
+      white-space: nowrap;
+      border-radius: 6px;
+    }
+    /* small screens: allow links to wrap to multiple rows and break text if needed */
+    @media (max-width: 420px) {
+      nav { gap: 6px; }
+      nav a { white-space: normal; padding: 8px 12px; }
+    }
+    /* very small screens: stack links vertically full-width for best usability */
+    @media (max-width: 360px) {
+      nav { flex-direction: column; align-items: stretch; }
+      nav a { display: block; width: 100%; text-align: left; }
+    }
+
+    /* Hero adjustments */
+    .hero { padding: 18px 12px; min-height: 36vh; }
+    .hero h1 { font-size: 1.2rem; line-height: 1.15; max-width: 96%; margin: 0 auto; }
+    .typing { font-size: 0.95rem; white-space: normal; overflow: visible; margin-top:6px; max-width: 96%; }
+
+    /* For very narrow screens, stack the logo image above the school name so the
+       full text remains visible and readable (better than truncation). */
+    @media (max-width: 360px) {
+      .logo-container {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 4px;
+      }
+      .logo-container img { height: 40px; }
+      .logo-container h2 { font-size: 0.95rem; }
+    }
+
+    .section p { font-size: 0.95rem; }
+    .section img { width: 98vw; max-width: 420px; margin-bottom: 18px; }
+  }
+
+  /* global image safety: ensure images never overflow their containers */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* telephone link style and visible active state */
+  a[href^="tel:"] {
+    background: #f0f8f0;
+    color: #014421;
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: inline-block;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  a[href^="tel:"]:active {
+    transform: translateY(1px) scale(0.995);
+    box-shadow: 0 4px 14px rgba(1,68,33,0.12) inset;
+  }
+
+  .contact-number {
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 2px 6px;
+    transition: box-shadow 0.25s, background 0.25s;
+  }
+  .contact-number.clicked {
+    box-shadow: 0 0 16px 4px #FFD700, 0 0 8px 2px #014421;
+    background: #fffbe6;
+  }
+  .contact-btn {
+    background: linear-gradient(135deg, #014421 60%, #FFD700 100%);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    transition: background 0.25s, transform 0.18s;
+    cursor: pointer;
+    outline: none;
+    margin: 10px 0 10px 10px;
+    display: inline-block;
+  }
+  .contact-btn.glow {
+    background: #fffbe6;
+    color: #014421;
+  }
+
+  /* Homepage Cards Section */
+  .homepage-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 15px;
+    justify-content: center;
+  }
+  .homepage-cards .card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    flex: 1 1 280px;
+    min-width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .homepage-cards .card h3 {
+    color: #014421;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+  .homepage-cards .card p {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="https://i.postimg.cc/8zSM1mxf/Picture1-Copy.png" alt="School Logo">
+      <h2>Green Pasture School System</h2>
+    </div>
+    <nav>
+      
+      <a href="#about">About</a>
+      <a href="#admission-portal">Admissions</a>
+      <a href="#contact-section">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <h1>Welcome to Green Pasture School System</h1>
+    <p class="typing" id="typing"></p>
+  </section>
+
+<!-- Homepage Computer Class Section -->
+<section id="about" class="section" style="padding: 50px 20px; background-color: #f9f9f9; border-radius: 10px; max-width: 1200px; margin: 50px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+  
+  <div class="computer-class-container" style="display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center;">
+    
+    <!-- Computer Class Image -->
+    <div style="flex: 1; min-width: 250px; text-align: center;">
+      <img src="https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" 
+           alt="Computer Class" 
+           style="width: 100%; max-width: 400px; height: auto; border-radius: 10px; border: 2px solid #333;" 
+           loading="lazy">
+    </div>
+
+   <!-- Computer Class Text -->
+<div style="flex: 2; min-width: 250px; position: relative;">
+  <h2 style="font-size: 2rem; color: #2c3e50; margin-bottom: 20px;">ADMISSION OPENS!</h2>
+  <p style="font-size: 1rem; line-height: 1.6; color: #34495e;">
+    Pasture Academy is now offering computer classes. Bring 4 students and get 1 tuition free.
+    The school is offering scholarship for quizzers and financial aid for football and kickball players.
+  </p>
+  <a href="javascript:void(0);" id="enrollBtn" 
+     style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #2c3e50; color: #fff; border-radius: 5px; text-decoration: none; font-weight: bold;">
+     Enroll Now
+  </a>
+
+  <!-- Inline plain text message -->
+  <div id="enrollMessage" 
+       style="margin-top: 12px; font-weight: bold; font-size: 1rem; color: #014421; display: none; transition: opacity 0.5s ease;">
+    please visit the school to enroll.
+  </div>
+</div>
+
+<script>
+  const enrollBtn = document.getElementById("enrollBtn");
+  const enrollMessage = document.getElementById("enrollMessage");
+
+  enrollBtn.addEventListener("click", function() {
+    // Show message
+    enrollMessage.style.display = "block";
+    enrollMessage.style.opacity = "1";
+
+    // Hide after 5 seconds
+    setTimeout(() => {
+      enrollMessage.style.opacity = "0";
+      setTimeout(() => {
+        enrollMessage.style.display = "none";
+      }, 500); // wait for fade out
+    }, 5000);
+  });
+</script>
+
+
+</section>
+
+  <!-- Full About Section (hidden by default) -->
+<section id="full-about" class="section" style="display:none; flex-direction: column; align-items: center;">
+  <div class="about-container" style="background:#fff; padding:30px; border-radius:15px; max-width:900px; width:95%; margin-bottom:30px; box-sizing:border-box;">
+    
+    <h2 style="color:#014421; text-align:center; margin-bottom:20px;">About Green Pasture School System</h2>
+    
+    <p>
+      Pasture Academy was founded September 26, 2005 in response to a call for quality education 
+      for the betterment of Liberian society. The school was established primarily for the purpose 
+      of training Christians and non-Christians spiritually, intellectually, morally, and physically.
+    </p>
+    
+    <p>
+      As stated in the institution’s motto: <strong>“We strive for moral values and then academic excellence.”</strong> 
+      Believing that in developing the human capacity to transform society, it is not just about 
+      being educated but also about being disciplined.
+    </p>
+
+    <h3 style="color:#014421; margin-top:20px;">CHANNEL OF CONFLICTS</h3>
+    <ul style="line-height:1.8; margin-left:20px;">
+      <li>Students are expected to act orderly and responsible at all times.</li>
+      <li>If conflicts occur, the following channel should be observed to resolve it:</li>
+      <li>Student Representative → Class Sponsor → Disciplinary Committee → Administration (Vice Principal → Principal).</li>
+      <li>Improperly channeled cases will be sent back for proper handling.</li>
+      <li>Students should report campus cases to school authorities only.</li>
+    </ul>
+
+    <h3 style="color:#014421; margin-top:20px;">UNIFORM</h3>
+    <ul style="line-height:1.8; margin-left:20px;">
+      <li>Only the official uniform of Pasture Academy should be worn on campus and during drills.</li>
+      <li>School colors: gold yellow and dark green.</li>
+      <li>Students may bring black shoes for daily use; white sneakers for PE/ROTC.</li>
+      <li>King and Queen of the school may wear colored clothes on Fridays.</li>
+    </ul>
+
+    <p>We offer modern classrooms, libraries, science labs, ICT labs, and extracurricular programs including sports, clubs, and cultural events.</p>
+
+    <h3 style="color:#014421; margin-top:20px;">ACADEMIC</h3>
+    <ul style="line-height:1.8; margin-left:20px;">
+      <li>Academic recognition is given to students with good performance.</li>
+      <li>Honor lists published after each marking period; deserving students may wear colored clothes.</li>
+      <li>Annual awards for consistent high achievement; disciplinary action for poor performance.</li>
+    </ul>
+
+    <h4 style="color:#014421; margin-top:15px;">🏅 CATEGORIES OF HONOR</h4>
+    <table style="width:90%; max-width:500px; margin:10px 0 20px 20px; border-collapse: collapse;">
+      <tr style="background:#f2f2f2;">
+        <th style="border:1px solid #014421; padding:8px; text-align:left;">Category</th>
+        <th style="border:1px solid #014421; padding:8px; text-align:left;">Score Range</th>
+      </tr>
+      <tr>
+        <td style="border:1px solid #014421; padding:8px;">Principal List</td>
+        <td style="border:1px solid #014421; padding:8px;">95% - 100%</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #014421; padding:8px;">High Honor</td>
+        <td style="border:1px solid #014421; padding:8px;">90% - 94%</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #014421; padding:8px;">Honor</td>
+        <td style="border:1px solid #014421; padding:8px;">85% - 89%</td>
+      </tr>
+    </table>
+
+    <h3 style="color:#014421; margin-top:20px;">📊 GRADING SYSTEM</h3>
+    <ul style="line-height:1.8; margin-left:20px;">
+      <li>Attendance: 5 pts</li>
+      <li>Class Participation: 5 pts</li>
+      <li>Assignment: 20 pts</li>
+      <li>Quiz 1: 15 pts</li>
+      <li>Quiz 2: 15 pts</li>
+      <li>Period Test: 40 pts</li>
+      <li>Total: 100%</li>
+    </ul>
+
+    <h3 style="color:#014421; margin-top:20px;">🔁 MAKE-UP</h3>
+    <ul style="line-height:1.8; margin-left:20px;">
+      <li>Make-up exams allowed for valid excuses (illness, accident, death).</li>
+      <li>Must be authorized by principal or deputy; free within given time.</li>
+      <li>All make-ups are administered on campus.</li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- Responsive CSS -->
+<style>
+  @media (max-width: 768px) {
+    #full-about .about-container {
+      padding: 20px;
+      width: 95%;
+    }
+
+    #full-about h2, #full-about h3, #full-about h4 {
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    #full-about p, #full-about li {
+      font-size: 0.95rem;
+    }
+
+    #full-about table {
+      width: 100%;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #full-about h2 {
+      font-size: 1.3rem;
+    }
+
+    #full-about h3, #full-about h4 {
+      font-size: 1.2rem;
+    }
+
+    #full-about p, #full-about li {
+      font-size: 0.85rem;
+    }
+
+    #full-about table {
+      font-size: 0.8rem;
+    }
+  }
+</style>
+
+  <!-- Homepage Cards Section -->
+<section class="homepage-cards">
+  <div class="card">
+    <h3>School Clubs</h3>
+    <p><strong>Available Clubs:</strong> Debate Club, Quizzing Club, Spelling Club, Drama Club, Environmental & Health Club, Dance, Praise & African Club, Press Club.</p>
+    <p><strong>Membership & Activities:</strong> Each club has student leaders and meets regularly to practice and participate in events.</p>
+    <p><strong>Establishment:</strong> Clubs are formed during the 2nd–3rd week of the first term.</p>
+  </div>
+  <div class="card">
+    <h3>Working Time</h3>
+    <p><strong>Gate Closed:</strong> 8:20 AM</p>
+    <p><strong>Devotion:</strong> 7:45 – 8:00 AM</p>
+    <p><strong>Class Time:</strong> 8:10 – 2:00 PM</p>
+    <p><strong>Kindergarten Division:</strong> 8:10 – 4:00 PM</p>
+    <p><strong>Office Time:</strong> 8:00 – 4:00 PM</p>
+  </div>
+  <div class="card">
+    <h3>Activities</h3>
+    <p><strong>Sports:</strong> Soccer, Kickball, Divisional league & friendly encounters</p>
+    <p><strong>Academic:</strong> Quizzing, Spelling Bee, Debate, Divisional LMDI & friendly encounters</p>
+    <p><strong>Student Leadership:</strong> Representatives, Senators, Council President</p>
+    <p><strong>Cultural & Fun Events:</strong> Gala Week, Queen & King Contest, African Tribal Contest, Color House Day, Career Day</p>
+    <p><strong>Festive Programs:</strong> Christmas Cantata, Semester Program, Year-End Dinner</p>
+  </div>
+</section>
+
+
+<!-- Admission Section -->
+<section id="admission-portal" class="section" style="display:none; flex-direction: column; align-items: center; padding: 20px;">
+  <div class="admission-container" style="background:#fff; padding:30px; border-radius:15px; max-width:900px; width:100%; margin-bottom:30px; box-sizing:border-box;">
+    <h2 style="color:#014421; text-align:center; margin-bottom:20px; font-size:2rem;">Admission Registration and Withdrawal of Students</h2>
+    <p style="font-size:1rem; line-height:1.6;">The following points speak of how one can obtain admission, do registration, and furthermore withdraw from school:</p>
+    <ul style="line-height:1.8; padding-left:20px; font-size:1rem;">
+      <li>New students seeking admission from the school are to obtain, fill, and return an admission form from the school during registration.</li>
+      <li>New students seeking admission are to appear for and pass an entrance exam and aptitude test on a date fixed by the school.</li>
+      <li>New students seeking admission are to submit all documents including the past school report card, transcript, and letter of recommendation.</li>
+      <li>Registration for all students is prescribed by the administration per the academic year.</li>
+      <li>All fees are to be paid directly to the registrar where you would obtain an official receipt.</li>
+      <li>Keep all receipts issued you by the school authority and present them if need arises, as you will be held liable if you fail to present them.</li>
+      <li>Defaulters of fees will not be allowed to attend classes.</li>
+      <li>Grade sheets of those who have not cleared all dues will be withheld.</li>
+    </ul>
+
+    <h3 style="color:#014421; margin-top:20px; font-size:1.5rem;">Refund/Transfer of Funds</h3>
+    <ul style="line-height:1.8; padding-left:20px; font-size:1rem;">
+      <li>There shall be no condition(s) for refund of any kind or transfer of funds from a student to another, with the exception of excess payment (receipt should be made available).</li>
+      <li>Absolutely no student will be issued documents until all dues to the school are cleared.</li>
+      <li>The school reserves the right to dismiss any student(s) whose academic performance is steadily unsatisfactory or whose conduct is harmful to other students at any given time without refund. Parents/guardians are therefore advised to be cautious of these points and go in accordance with them to avoid any embarrassment.</li>
+    </ul>
+
+    <h3 style="color:#014421; margin-top:20px; font-size:1.5rem;">Transcript and Letter of Recommendation</h3>
+    <ul style="line-height:1.8; padding-left:20px; font-size:1rem;">
+      <li>All students leaving the school must obtain his/her official transcript and letter of recommendation to avoid future embarrassment.</li>
+      <li>Students must apply at least one week prior to the time they need it.</li>
+      <li>The above documents will be paid for.</li>
+    </ul>
+  </div>
+
+  <!-- Admission Checker -->
+  <div class="admission-checker" style="background:#fff; padding:30px; border-radius:15px; max-width:500px; width:100%; text-align:center; margin-bottom:30px; box-sizing:border-box; position:relative;">
+    <!-- ✅ Upgraded Admission Checker -->
+    <h2 style="color:#014421; font-size:1.8rem;">Admission Checker</h2>
+    <!-- inline popup for alerts (shown over the checker) -->
+    <div id="checkerAlert" style="display:none; position:absolute; top:12px; left:50%; transform:translateX(-50%); background:#fff6f6; border:1px solid #e07; color:#700; padding:10px 14px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.16); z-index:1200; max-width:90%; text-align:center;">
+    </div>
+    <style>
+      /* highlight invalid inputs inside the checker */
+      #checkerContainer .input-invalid { border-color: #e07 !important; box-shadow: 0 6px 18px rgba(224,7,7,0.12) !important; }
+    </style>
+    <form id="checkerForm" style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;">
+      <input type="text" id="admissionNumber" placeholder="Admission Number" required style="width:90%; max-width:400px; padding:12px; border:2px solid #014421; border-radius:8px; font-size:16px; box-sizing:border-box;">
+      <input type="text" id="year" placeholder="Year" required style="width:90%; max-width:400px; padding:12px; border:2px solid #014421; border-radius:8px; font-size:16px; box-sizing:border-box;">
+      <button type="submit" style="background-color:green; color:white; padding:12px 25px; border:none; border-radius:8px; font-size:16px; cursor:pointer; width:100%; max-width:400px;">Check</button>
+    </form>
+    <div id="resultContainer" style="display:none; flex-direction:column; align-items:center; gap:10px; margin-top:20px;">
+      <h3 id="studentName" style="margin-bottom:0;"></h3>
+      <p id="studentClass" style="margin:0;"></p>
+      <p id="studentAdmission" style="margin:0 0 10px 0;"></p>
+      <img id="documentImage" src="" alt="Document" style="max-width:100%; height:auto; border-radius:8px; box-shadow:none; cursor:pointer;">
+      <button id="backBtn" style="margin-top:10px; padding:8px 16px; border:none; border-radius:8px; background:#444; color:white; cursor:pointer;">Back</button>
+    </div>
+    <!-- Fullscreen Overlay -->
+    <div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:1000;">
+      <img id="overlayImg" src="" style="max-width:90%; max-height:90%;">
+    </div>
+    <script>
+      const checkerForm = document.getElementById("checkerForm");
+      const resultContainer = document.getElementById("resultContainer");
+      const documentImage = document.getElementById("documentImage");
+      const backBtn = document.getElementById("backBtn");
+      const overlay = document.getElementById("overlay");
+      const overlayImg = document.getElementById("overlayImg");
+      const studentName = document.getElementById("studentName");
+      const studentClass = document.getElementById("studentClass");
+      const studentAdmission = document.getElementById("studentAdmission");
+      // student "database"
+      // student "database" with allowed years per admission
+      const documents = {
+        "GPSS001": { name: "Favor Yarvan", class: "Grade 5", admission: "GPSS001", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS002": { name: "Faith Varvan", class: "Grade 8", admission: "GPSS002", allowedYears: ["2025 "], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS003": { name: "Samuel Johnson", class: "Grade 11", admission: "GPSS003", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS004": { name: "Mary Brown", class: "Grade 8", admission: "GPSS004", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS005": { name: "Peter Mensah", class: "Grade 12", admission: "GPSS005", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS006": { name: "Grace Williams", class: "Grade 7", admission: "GPSS006", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS007": { name: "Emmanuel Smith", class: "Grade 10", admission: "GPSS007", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS008": { name: "Linda Johnson", class: "Grade 9", admission: "GPSS008", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS009": { name: "Michael Doe", class: "Grade 8", admission: "GPSS009", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS010": { name: "Sarah Koffa", class: "Grade 11", admission: "GPSS010", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS011": { name: "Daniel Cooper", class: "Grade 12", admission: "GPSS011", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS012": { name: "Esther King", class: "Grade 7", admission: "GPSS012", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS013": { name: "Josephine Moore", class: "Grade 8", admission: "GPSS013", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS014": { name: "David Wilson", class: "Grade 9", admission: "GPSS014", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS015": { name: "Rebecca Harris", class: "Grade 10", admission: "GPSS015", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS016": { name: "Anthony Taylor", class: "Grade 11", admission: "GPSS016", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS017": { name: "Patricia Anderson", class: "Grade 12", admission: "GPSS017", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS018": { name: "James Lee", class: "Grade 7", admission: "GPSS018", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS019": { name: "Elizabeth Scott", class: "Grade 8", admission: "GPSS019", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS020": { name: "Christopher Young", class: "Grade 9", admission: "GPSS020", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS021": { name: "Angela Green", class: "Grade 10", admission: "GPSS021", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS022": { name: "Joshua Baker", class: "Grade 11", admission: "GPSS022", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" },
+        "GPSS023": { name: "Martha Adams", class: "Grade 12", admission: "GPSS023", allowedYears: ["2025"], doc: "https://i.postimg.cc/FFG0fmsC/DSC-0244-copy.jpg" }
+  };
+      checkerForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const admissionNumber = document.getElementById("admissionNumber").value.trim().toUpperCase();
+        const year = document.getElementById("year").value.trim();
+        if (admissionNumber === "" || year === "") {
+          showPopup("Document not found. Please fill in all details.");
+          // highlight both fields briefly
+          markInvalid(document.getElementById('admissionNumber'));
+          markInvalid(document.getElementById('year'));
+          return;
+        }
+
+        // Validate admission format: must be GPSS followed by 3 digits
+        const admPattern = /^GPSS\d{3}$/i;
+        if (!admPattern.test(admissionNumber)) {
+          showPopup("Admission number is incorrect. ");
+          const admEl = document.getElementById('admissionNumber');
+          markInvalid(admEl);
+          admEl.focus();
+          return;
+        }
+
+        // Validate year: 4 digits and reasonable range
+        const yearPattern = /^\d{4}$/;
+        if (!yearPattern.test(year) || Number(year) < 2000 || Number(year) > 2100) {
+          showPopup("Year is incorrect. Use a valid 4-digit year (e.g., 2025).");
+          const yearEl = document.getElementById('year');
+          markInvalid(yearEl);
+          yearEl.focus();
+          return;
+        }
+
+        const combinedKey = `${year}${admissionNumber}`;
+        if (documents[admissionNumber]) {
+          const student = documents[admissionNumber];
+          // ensure the provided year is allowed for this student's document
+          const yearAllowed = Array.isArray(student.allowedYears) ? student.allowedYears.includes(year) : (student.allowedYear === year);
+          if (!yearAllowed) {
+            showPopup("Document not available for the selected year. Please enter the correct year.");
+            const yearEl = document.getElementById('year');
+            markInvalid(yearEl);
+            yearEl.focus();
+            return;
+          }
+          studentName.textContent = `Name: ${student.name}`;
+          studentClass.textContent = `Class: ${student.class}`;
+          studentAdmission.textContent = `Admission No: ${combinedKey}`;
+          documentImage.src = student.doc;
+          checkerForm.style.display = "none";
+          resultContainer.style.display = "flex";
+        } else {
+          showPopup("Document not found. Please check your details.");
+        }
+      });
+      backBtn.addEventListener("click", function() {
+        checkerForm.reset();
+        checkerForm.style.display = "flex";
+        resultContainer.style.display = "none";
+        documentImage.src = "";
+        studentName.textContent = "";
+        studentClass.textContent = "";
+        studentAdmission.textContent = "";
+      });
+      documentImage.addEventListener("click", function() {
+        overlay.style.display = "flex";
+        overlayImg.src = this.src;
+      });
+      overlay.addEventListener("click", function() {
+        overlay.style.display = "none";
+        overlayImg.src = "";
+      });
+      
+      // showPopup displays an on-page alert above the checker; auto-hides after a timeout
+      function showPopup(message, timeout = 3500) {
+        const alertEl = document.getElementById('checkerAlert');
+        if (!alertEl) return;
+        alertEl.textContent = message;
+        alertEl.style.display = 'block';
+        alertEl.style.opacity = '1';
+        alertEl.setAttribute('role', 'alert');
+        clearTimeout(alertEl._hideTimer);
+        alertEl._hideTimer = setTimeout(() => {
+          alertEl.style.opacity = '0';
+          setTimeout(() => { alertEl.style.display = 'none'; alertEl.textContent = ''; }, 300);
+        }, timeout);
+      }
+
+      // markInvalid adds a visual highlight to a field and clears it after a short time
+      function markInvalid(el, duration = 3000) {
+        if (!el) return;
+        el.classList.add('input-invalid');
+        // remove after duration
+        clearTimeout(el._invalidTimer);
+        el._invalidTimer = setTimeout(() => el.classList.remove('input-invalid'), duration);
+      }
+    </script>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact-section" class="section" style="display:none; flex-direction: column; align-items: center; padding: 20px;">
+  <div class="contact-container" style="background:#fff; padding:30px; border-radius:15px; max-width:500px; width:100%; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.1); margin-bottom:30px; box-sizing:border-box;">
+    <h2 style="color:#014421; margin-bottom:20px; font-size:1.8rem;">Contact Us</h2>
+    
+    <p style="font-weight:600; margin-bottom:10px; font-size:1rem;">📞 Phone Numbers:</p>
+    <ul style="list-style:none; padding:0; margin:0 0 20px 0; font-size:1rem;">
+      <li><a href="tel:+231777938944" style="color:#014421; text-decoration:none; display:block; padding:8px 0; border-radius:8px; transition:0.3s; background:#f0f8f0;">+231 777938944</a></li>
+      <li><a href="tel:+231881922652" style="color:#014421; text-decoration:none; display:block; padding:8px 0; border-radius:8px; transition:0.3s; background:#f0f8f0;">+231 881922652</a></li>
+      <li><a href="tel:+231770104030" style="color:#014421; text-decoration:none; display:block; padding:8px 0; border-radius:8px; transition:0.3s; background:#f0f8f0;">+231 770104030</a></li>
+      <li><a href="tel:+231880339078" style="color:#014421; text-decoration:none; display:block; padding:8px 0; border-radius:8px; transition:0.3s; background:#f0f8f0;">+231 880339078</a></li>
+    </ul>
+
+    <p style="font-weight:600; margin-bottom:5px; font-size:1rem;">Location:</p>
+    <p style="margin:0; color:#555; font-size:0.95rem;">Queh Community, Cestos City, Rivercess County, Liberia</p>
+  </div>
+</section>
+
+<!-- Responsive Styles -->
+<style>
+  @media (max-width: 768px) {
+    .admission-container, .admission-checker, .contact-container {
+      padding: 20px;
+      width: 95%;
+    }
+    h2 {
+      font-size: 1.6rem !important;
+    }
+    h3 {
+      font-size: 1.3rem !important;
+    }
+    input {
+      font-size: 14px !important;
+      padding:10px !important;
+    }
+    button {
+      font-size:14px !important;
+      padding:10px 20px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h2 {
+      font-size: 1.4rem !important;
+    }
+    h3 {
+      font-size: 1.1rem !important;
+    }
+    p, li {
+      font-size: 0.95rem !important;
+    }
+    input {
+      width: 100% !important;
+    }
+    button {
+      width: 100% !important;
+      padding:10px !important;
+    }
+  }
+</style>
+
+<!-- Responsive CSS -->
+<style>
+  @media (max-width: 768px) {
+    #admission-portal .admission-container,
+    #admission-portal .admission-checker,
+    #contact-section .contact-container {
+      width: 95%;
+      padding: 20px;
+    }
+
+    #admission-portal h2,
+    #contact-section h2 {
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    #admission-portal h3 {
+      font-size: 1.4rem;
+    }
+
+    #admission-portal p, 
+    #admission-portal li,
+    #contact-section p,
+    #contact-section li {
+      font-size: 0.95rem;
+    }
+
+    #admission-portal input {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #admission-portal h2,
+    #contact-section h2 {
+      font-size: 1.4rem;
+    }
+
+    #admission-portal h3 {
+      font-size: 1.2rem;
+    }
+
+    #admission-portal p, 
+    #admission-portal li,
+    #contact-section p,
+    #contact-section li {
+      font-size: 0.85rem;
+    }
+
+    #admission-portal input {
+      font-size: 0.9rem;
+    }
+
+    #admission-portal button.contact-btn {
+      font-size: 0.9rem;
+      padding: 8px 16px;
+    }
+  }
+</style>
+
+  <!-- Footer -->
+  <footer>
+    <p style="margin-top:12px">&copy; 2025 Green Pasture School System. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Typing effect
+    const typingText = "Striving for Moral values and academic excellence..";
+    const typingElement = document.getElementById("typing");
+    let charIndex = 0;
+    let typingDone = false;
+
+    function typeOnce() {
+      typingElement.textContent = "";
+      charIndex = 0;
+      function typeChar() {
+        if (charIndex < typingText.length) {
+          typingElement.textContent += typingText.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeChar, 150);
+        } else {
+          typingDone = true;
+        }
+      }
+      typeChar();
+    }
+
+    window.addEventListener('load', () => { typeOnce(); });
+    window.addEventListener('scroll', () => {
+      if (window.scrollY === 0 && typingDone) {
+        typingDone = false;
+        typeOnce();
+      }
+    });
+
+    // Animate section content
+    const sectionContent = document.querySelector('.section-content');
+    const section = document.querySelector('.section');
+    window.addEventListener('scroll', () => {
+      const rect = section.getBoundingClientRect();
+      const scrollPercent = 1 - (rect.top / window.innerHeight);
+      const clamped = Math.min(Math.max(scrollPercent, 0), 1);
+      sectionContent.style.transform = `translateY(${50 - clamped * 50}px)`;
+      sectionContent.style.opacity = clamped;
+    });
+
+    // Contact numbers click effect
+    document.querySelectorAll('.contact-number').forEach(function(num) {
+      num.addEventListener('click', function() {
+        num.classList.add('clicked');
+        setTimeout(function() { num.classList.remove('clicked'); }, 500);
+      });
+    });
+
+
+  // Admission Checker Logic
+  const admissionData = { "A001":"Admitted", "A002":"Pending", "A003":"Not Admitted", "A004":"Admitted" };
+
+  function checkAdmission(){
+    const input = document.getElementById("admissionNo").value.trim().toUpperCase();
+    const status = admissionData[input] || "Admission number not found";
+    document.getElementById("status").textContent = status;
+  }
+
+  // Section References
+  const homeSection = document.getElementById("home");
+  const aboutSection = document.getElementById("about");
+  const fullAboutSection = document.getElementById("full-about");
+  const admissionSection = document.getElementById("admission-portal");
+  const contactSection = document.getElementById("contact-section");
+  const footer = document.querySelector('footer');
+  const homepageCards = document.querySelector('.homepage-cards');
+
+  // Utility function to hide all sections
+  function hideAllSections() {
+    if(homeSection) homeSection.style.display = "none";
+    if(aboutSection) aboutSection.style.display = "none";
+    if(fullAboutSection) fullAboutSection.style.display = "none";
+    if(admissionSection) admissionSection.style.display = "none";
+    if(contactSection) contactSection.style.display = "none";
+    if(homepageCards) homepageCards.style.display = "none";
+    if(footer) footer.style.display = "none";
+  }
+
+
+  // Navigation: update hash and show correct section
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = this.getAttribute('href');
+      if (location.hash !== target) {
+        location.hash = target;
+      } else {
+        // If already on the same hash, manually trigger
+        handleHashChange();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  function handleHashChange() {
+    hideAllSections();
+    const hash = location.hash;
+    switch(hash) {
+      case "#about":
+        if(fullAboutSection) fullAboutSection.style.display = "flex";
+        if(footer) footer.style.display = "block";
+        break;
+      case "#admission-portal":
+        if(admissionSection) admissionSection.style.display = "flex";
+        break;
+      case "#contact-section":
+        if(contactSection) contactSection.style.display = "flex";
+        break;
+      case "#home":
+      case "":
+      default:
+        if(homeSection) homeSection.style.display = "flex";
+        if(aboutSection) aboutSection.style.display = "flex";
+        if(homepageCards) homepageCards.style.display = "flex";
+        if(footer) footer.style.display = "block";
+        break;
+    }
+  }
+
+  window.addEventListener('hashchange', handleHashChange);
+  // On page load, show correct section
+  handleHashChange();
+
+  // phone link visual feedback for non-touch devices
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(tel){
+    tel.addEventListener('mousedown', function(){ tel.style.transform = 'translateY(1px) scale(0.995)'; });
+    tel.addEventListener('mouseup', function(){ tel.style.transform = ''; });
+    tel.addEventListener('mouseleave', function(){ tel.style.transform = ''; });
+  });
+
+  // ensure header remains sticky at the top (redundant but safe)
+  const headerEl = document.querySelector('header');
+  if (headerEl) headerEl.style.position = 'sticky';
+</script>
+</body>
+</html>
